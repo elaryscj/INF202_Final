@@ -1,0 +1,94 @@
+erDiagram
+    MARKET ||--|{ REGION : "contains"
+    COUNTRY ||--|{ STATE : "has"
+    STATE ||--|{ CITY : "has"
+    SEGMENT ||--|{ CUSTOMER : "classifies"
+    CATEGORY ||--|{ SUB_CATEGORY : "groups"
+    SUB_CATEGORY ||--|{ PRODUCT : "classifies"
+    CUSTOMER ||--|{ ORDERS : "places"
+    SHIP_MODE ||--o{ ORDERS : "ships"
+    ORDER_PRIORITY ||--o{ ORDERS : "prioritises"
+    CITY ||--o{ ORDERS : "delivered to"
+    REGION ||--o{ ORDERS : "booked in"
+    ORDERS ||--|{ ORDER_ITEM : "contains"
+    PRODUCT ||--o{ ORDER_ITEM : "sold as"
+
+    MARKET {
+        int market_id PK
+        text market_name UK
+    }
+    REGION {
+        int region_id PK
+        text region_name UK "with market_id"
+        int market_id FK
+    }
+    COUNTRY {
+        int country_id PK
+        text country_name UK
+    }
+    STATE {
+        int state_id PK
+        text state_name UK "with country_id"
+        int country_id FK
+    }
+    CITY {
+        int city_id PK
+        text city_name UK "with state_id"
+        int state_id FK
+    }
+    SEGMENT {
+        int segment_id PK
+        text segment_name UK
+    }
+    CUSTOMER {
+        int customer_id PK
+        text customer_code UK
+        text customer_name
+        int segment_id FK
+    }
+    CATEGORY {
+        int category_id PK
+        text category_name UK
+    }
+    SUB_CATEGORY {
+        int sub_category_id PK
+        text sub_category_name UK
+        int category_id FK
+    }
+    PRODUCT {
+        int product_id PK
+        text product_code UK "with product_name"
+        text product_name UK
+        int sub_category_id FK
+    }
+    SHIP_MODE {
+        int ship_mode_id PK
+        text ship_mode_name UK
+    }
+    ORDER_PRIORITY {
+        int priority_id PK
+        text priority_name UK
+        int priority_rank UK
+    }
+    ORDERS {
+        int order_id PK
+        text order_code UK "with customer_id, order_date"
+        int customer_id FK
+        text order_date
+        text ship_date
+        int ship_mode_id FK
+        int priority_id FK
+        int city_id FK
+        int region_id FK
+        text postal_code
+    }
+    ORDER_ITEM {
+        int row_id PK
+        int order_id FK
+        int product_id FK
+        real sales
+        int quantity
+        real discount
+        real profit
+        real shipping_cost
+    }
