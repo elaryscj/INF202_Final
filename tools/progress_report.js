@@ -153,9 +153,9 @@ const children = [
 
   h1("8. Next steps and task split"),
   table(["Team member", "Responsibility"], [
-    ["Yelarys Serzhanuly", "Database implementation (build scripts, constraints, views, indexes, transactions), bonus web application"],
-    ["Segizbay Agabek", "ER diagram in Miro, key types per table, functional dependencies, attribute closures, normalization 1NF -> BCNF"],
-    ["Alsu Sharafiyeva", "SQL analysis for RQ1-RQ5, relational algebra expressions, charts, presentation slides"],
+    ["Yelarys Serzhanuly", "Database implementation (build scripts, constraints, views, indexes, transactions), GitHub repository, bonus web application"],
+    ["Alsu Sharafiyeva", "ER diagram in Miro, key types per table, functional dependencies, attribute closures, normalization 1NF -> BCNF"],
+    ["Segizbay Agabek", "SQL analysis for RQ1-RQ5, relational algebra expressions, charts, presentation slides"],
   ], [2800, 6838]),
   gap(),
   bullet("Finish relational algebra expressions and query result screenshots for the documentation."),
