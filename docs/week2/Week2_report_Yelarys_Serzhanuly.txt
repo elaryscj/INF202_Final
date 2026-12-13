@@ -1,0 +1,16 @@
+INF 202
+Student: Yelarys Serzhanuly 250118013
+Project: Global Superstore
+
+Completed this week:
+- Built the bonus web application (app/server.py) on top of superstore.db using only the Python standard library (http.server + sqlite3), no extra installs.
+- Dashboard page: KPIs (orders, sales, profit, margin, customers) and charts for sales by market and profit by sub-category, with filters by market and year.
+- Orders page: search by customer name, order code, country and year with paging, plus an order details page with all its order lines.
+- Research questions page: runs our RQ1-RQ5 queries from sql/04_queries.sql live and shows the SQL and the results.
+- Transaction demo page: adds a new order (orders + order_item) in one transaction. It shows COMMIT, ROLLBACK after a simulated crash, ROLLBACK after a CHECK constraint error (discount > 1), and deleting an order with ON DELETE CASCADE. All cases tested, the row counts return to the original values.
+- All SQL in the app uses parameters (protection from SQL injection), and the server runs only on localhost.
+- Updated the README with how to run the app and pushed everything to GitHub.
+
+Next steps:
+- Add app screenshots and the transactions part to the final report
+- Prepare the app demo for the defense

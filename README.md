@@ -16,6 +16,28 @@ python3 build.py
 
 Creates `superstore.db` (raw_data + 14 normalized tables) from `data/Global_Superstore2.csv`.
 
+## Web app (bonus)
+
+```
+python3 app/server.py
+```
+
+Open http://127.0.0.1:8000. Python standard library only, no install needed.
+
+- Dashboard: KPIs and charts, filter by market and year
+- Orders: search by customer, order code, country, year; order details
+- Research questions: RQ1-RQ5 from `sql/04_queries.sql`, run live
+- Transaction demo: adds an order (header + line) in one transaction; COMMIT, ROLLBACK on a simulated crash or a CHECK error, delete with ON DELETE CASCADE
+
+## Charts
+
+```
+python3 -m venv .venv && .venv/bin/pip install matplotlib
+.venv/bin/python tools/charts.py
+```
+
+Saves `docs/charts/rq1..rq5*.png`.
+
 ## Files
 
 - `sql/01_create_tables.sql` - tables, keys, constraints
@@ -23,4 +45,7 @@ Creates `superstore.db` (raw_data + 14 normalized tables) from `data/Global_Supe
 - `sql/03_constraints_demo.sql` - constraint checks
 - `sql/04_queries.sql` - research questions
 - `sql/05_transactions.sql` - transactions: COMMIT, ROLLBACK, SAVEPOINT
+- `app/server.py` - web app
+- `docs/relational_algebra.md` - relational algebra for the main queries and RQ1-RQ5
+- `docs/charts/` - charts for RQ1-RQ5 (`tools/charts.py`)
 - `docs/Progress_Report.docx` - progress report

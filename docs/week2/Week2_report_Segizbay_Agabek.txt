@@ -1,0 +1,12 @@
+INF 202
+Student: Segizbay Agabek 250118006
+Project: Global Superstore
+
+Completed this week:
+- Wrote relational algebra expressions (docs/relational_algebra.md) for the main queries: selection and projection, aggregation (γ), inner, outer and theta joins, Cartesian product, semi-joins for IN/EXISTS, set operations (∪, ∩, −) and division (÷), including division rewritten with basic operators.
+- Wrote relational algebra for all research questions RQ1-RQ5.
+- Made charts for RQ1-RQ5 with Python and matplotlib (tools/charts.py, saved to docs/charts/): profit by market and the biggest losses (Tables lose money in the four biggest markets: EU, APAC, US, LATAM), profit margin by discount level, sales and profit by year, shipping days by priority and ship mode, profit by segment and by customer decile (the top 10% of customers bring about 40% of profit).
+
+Next steps:
+- Put the charts and the main findings into the presentation slides
+- Add relational algebra to the final report
