@@ -45,7 +45,24 @@ Saves `docs/charts/rq1..rq5*.png`.
 - `sql/03_constraints_demo.sql` - constraint checks
 - `sql/04_queries.sql` - research questions
 - `sql/05_transactions.sql` - transactions: COMMIT, ROLLBACK, SAVEPOINT
+- `sql/06_views_indexes.sql` - views and indexes (EXPLAIN QUERY PLAN)
 - `app/server.py` - web app
 - `docs/relational_algebra.md` - relational algebra for the main queries and RQ1-RQ5
 - `docs/charts/` - charts for RQ1-RQ5 (`tools/charts.py`)
+- `docs/INF202_Final_Report.docx` - **final report** (`node tools/final_report.js`)
+- `docs/INF202_Final_Presentation.pptx` - **defense slides**, speaker notes say who talks when (`node tools/presentation.js`)
+- `docs/keys_fd_normalization.md` - key types, functional dependencies, closures, 1NF-BCNF
+- `docs/results/` - output of every query (`python3 tools/run_queries.py`)
+- `docs/screenshots/` - web app screenshots
+- `docs/week3/` - week 3 progress reports
 - `docs/Progress_Report.docx` - progress report
+
+## Rebuild the documents
+
+```
+python3 build.py
+python3 tools/run_queries.py
+cd tools && npm install && cd ..
+node tools/final_report.js
+node tools/presentation.js
+```

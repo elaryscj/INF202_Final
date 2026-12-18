@@ -1,0 +1,12 @@
+INF 202
+Student: Alsu Sharafiyeva 250118002
+Project: Global Superstore
+
+Completed this week:
+- Final check of the normalization: every functional dependency was tested on the data with GROUP BY ... HAVING COUNT(DISTINCT ...) > 1.
+- Documented the dependencies that do not hold (Product ID -> Product Name, Order ID -> Customer, City -> State, Region -> Market) and how they decided our composite keys.
+- Added the key types for all 14 tables (superkeys, candidate, primary, alternate, foreign, natural, surrogate, composite) and explained why there is no real ternary relationship.
+- Wrote the anomalies section (update, insertion, deletion) with numbers from the dataset; everything is in docs/keys_fd_normalization.md and in the final report.
+
+Next steps:
+- Prepare my part of the defense: ER diagram, keys and normalization

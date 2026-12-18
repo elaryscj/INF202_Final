@@ -1,0 +1,2054 @@
+[
+ {
+  "label": "A1",
+  "title": "Ten most expensive single order lines in 2014.",
+  "sql": "SELECT row_id, order_code, order_date, product_name, sales, profit\nFROM v_order_lines\nWHERE order_date BETWEEN '2014-01-01' AND '2014-12-31'\nORDER BY sales DESC\nLIMIT 10;",
+  "columns": [
+   "row_id",
+   "order_code",
+   "order_date",
+   "product_name",
+   "sales",
+   "profit"
+  ],
+  "rows": [
+   [
+    39450,
+    "CA-2014-140151",
+    "2014-03-24",
+    "Canon imageCLASS 2200 Advanced Copier",
+    13999.96,
+    6719.9808
+   ],
+   [
+    33920,
+    "CA-2014-127180",
+    "2014-10-23",
+    "Canon imageCLASS 2200 Advanced Copier",
+    11199.968,
+    3919.9888
+   ],
+   [
+    35487,
+    "CA-2014-166709",
+    "2014-11-18",
+    "Canon imageCLASS 2200 Advanced Copier",
+    10499.97,
+    5039.9856
+   ],
+   [
+    31980,
+    "US-2014-168116",
+    "2014-11-05",
+    "Cubify CubeX 3D Printer Triple Head Print",
+    7999.98,
+    -3839.9904
+   ],
+   [
+    12069,
+    "ES-2014-1651774",
+    "2014-09-08",
+    "Hoover Stove, Red",
+    7958.58,
+    3979.08
+   ],
+   [
+    13879,
+    "ES-2014-3785216",
+    "2014-11-19",
+    "Hon Executive Leather Armchair, Adjustable",
+    5729.346,
+    63.546
+   ],
+   [
+    25795,
+    "IN-2014-76016",
+    "2014-09-26",
+    "Sauder Classic Bookcase, Traditional",
+    5667.87,
+    2097.03
+   ],
+   [
+    21263,
+    "IN-2014-56206",
+    "2014-06-24",
+    "Sauder Classic Bookcase, Metal",
+    5486.67,
+    2316.51
+   ],
+   [
+    37817,
+    "CA-2014-138289",
+    "2014-01-17",
+    "GBC DocuBind P400 Electric Binding System",
+    5443.96,
+    2504.2216
+   ],
+   [
+    50788,
+    "MO-2014-2000",
+    "2014-10-28",
+    "Canon Wireless Fax, Laser",
+    5301.24,
+    2597.28
+   ]
+  ],
+  "row_count": 10
+ },
+ {
+  "label": "A2",
+  "title": "Distinct ship modes actually used for Critical orders.",
+  "sql": "SELECT DISTINCT ship_mode_name\nFROM v_order_lines\nWHERE priority_name = 'Critical'\nORDER BY ship_mode_name;",
+  "columns": [
+   "ship_mode_name"
+  ],
+  "rows": [
+   [
+    "First Class"
+   ],
+   [
+    "Same Day"
+   ],
+   [
+    "Second Class"
+   ]
+  ],
+  "row_count": 3
+ },
+ {
+  "label": "A3",
+  "title": "Loss-making lines with a high discount on Technology products.",
+  "sql": "SELECT row_id, product_name, discount, profit\nFROM v_order_lines\nWHERE category_name = 'Technology' AND discount >= 0.5 AND profit < 0\nORDER BY profit ASC\nLIMIT 10;",
+  "columns": [
+   "row_id",
+   "product_name",
+   "discount",
+   "profit"
+  ],
+  "rows": [
+   [
+    39069,
+    "Cubify CubeX 3D Printer Double Head Print",
+    0.7,
+    -6599.978
+   ],
+   [
+    48663,
+    "Motorola Smart Phone, Cordless",
+    0.6,
+    -4088.376
+   ],
+   [
+    31980,
+    "Cubify CubeX 3D Printer Triple Head Print",
+    0.5,
+    -3839.9904
+   ],
+   [
+    34308,
+    "Lexmark MX611dhe Monochrome Laser Printer",
+    0.7,
+    -3399.98
+   ],
+   [
+    29513,
+    "Apple Smart Phone, Full Size",
+    0.5,
+    -3009.435
+   ],
+   [
+    34448,
+    "Cubify CubeX 3D Printer Double Head Print",
+    0.7,
+    -2639.9912
+   ],
+   [
+    33994,
+    "Cisco TelePresence System EX90 Videoconferencing Unit",
+    0.5,
+    -1811.0784
+   ],
+   [
+    10274,
+    "Samsung Smart Phone, Cordless",
+    0.6,
+    -1806.24
+   ],
+   [
+    17522,
+    "Apple Smart Phone, with Caller ID",
+    0.5,
+    -1783.08
+   ],
+   [
+    13014,
+    "Canon Wireless Fax, Color",
+    0.5,
+    -1672.5
+   ]
+  ],
+  "row_count": 10
+ },
+ {
+  "label": "A4",
+  "title": "Customers whose name starts with 'A' in the Corporate segment.",
+  "sql": "SELECT c.customer_code, c.customer_name\nFROM customer c JOIN segment s ON s.segment_id = c.segment_id\nWHERE c.customer_name LIKE 'A%' AND s.segment_name = 'Corporate'\nORDER BY c.customer_name;",
+  "columns": [
+   "customer_code",
+   "customer_name"
+  ],
+  "rows": [
+   [
+    "AH-10030",
+    "Aaron Hawkins"
+   ],
+   [
+    "AH-30",
+    "Aaron Hawkins"
+   ],
+   [
+    "AS-10045",
+    "Aaron Smayling"
+   ],
+   [
+    "AS-45",
+    "Aaron Smayling"
+   ],
+   [
+    "AH-10075",
+    "Adam Hart"
+   ],
+   [
+    "AH-75",
+    "Adam Hart"
+   ],
+   [
+    "AH-10195",
+    "Alan Haines"
+   ],
+   [
+    "AH-195",
+    "Alan Haines"
+   ],
+   [
+    "AS-10225",
+    "Alan Schoenberger"
+   ],
+   [
+    "AS-225",
+    "Alan Schoenberger"
+   ],
+   [
+    "AS-10285",
+    "Alejandro Savely"
+   ],
+   [
+    "AS-285",
+    "Alejandro Savely"
+   ],
+   [
+    "AG-10300",
+    "Aleksandra Gannaway"
+   ],
+   [
+    "AG-300",
+    "Aleksandra Gannaway"
+   ],
+   [
+    "AR-10345",
+    "Alex Russell"
+   ],
+   [
+    "AR-345",
+    "Alex Russell"
+   ],
+   [
+    "AM-10360",
+    "Alice McCarthy"
+   ],
+   [
+    "AM-360",
+    "Alice McCarthy"
+   ],
+   [
+    "AR-10405",
+    "Allen Rosenblatt"
+   ],
+   [
+    "AR-405",
+    "Allen Rosenblatt"
+   ],
+   [
+    "AC-10420",
+    "Alyssa Crouse"
+   ],
+   [
+    "AC-420",
+    "Alyssa Crouse"
+   ],
+   [
+    "AG-10495",
+    "Andrew Gjertsen"
+   ],
+   [
+    "AG-495",
+    "Andrew Gjertsen"
+   ],
+   [
+    "AG-10525",
+    "Andy Gerbode"
+   ],
+   [
+    "AG-525",
+    "Andy Gerbode"
+   ],
+   [
+    "AY-10555",
+    "Andy Yotov"
+   ],
+   [
+    "AY-555",
+    "Andy Yotov"
+   ],
+   [
+    "AB-10600",
+    "Ann Blume"
+   ],
+   [
+    "AB-600",
+    "Ann Blume"
+   ],
+   [
+    "AC-10615",
+    "Ann Chong"
+   ],
+   [
+    "AC-615",
+    "Ann Chong"
+   ],
+   [
+    "AH-10690",
+    "Anna Häberlin"
+   ],
+   [
+    "AH-690",
+    "Anna Häberlin"
+   ],
+   [
+    "AJ-10780",
+    "Anthony Jacobs"
+   ],
+   [
+    "AJ-780",
+    "Anthony Jacobs"
+   ],
+   [
+    "AJ-10795",
+    "Anthony Johnson"
+   ],
+   [
+    "AJ-795",
+    "Anthony Johnson"
+   ],
+   [
+    "AO-10810",
+    "Anthony O'Donnell"
+   ],
+   [
+    "AO-810",
+    "Anthony O'Donnell"
+   ],
+   [
+    "AR-10825",
+    "Anthony Rawles"
+   ],
+   [
+    "AR-825",
+    "Anthony Rawles"
+   ]
+  ],
+  "row_count": 42
+ },
+ {
+  "label": "B1",
+  "title": "Overall KPIs.",
+  "sql": "SELECT COUNT(*)                     AS order_lines,\n       COUNT(DISTINCT order_id)     AS orders,\n       ROUND(SUM(sales), 2)         AS total_sales,\n       ROUND(SUM(profit), 2)        AS total_profit,\n       ROUND(AVG(discount) * 100, 1) AS avg_discount_pct,\n       MIN(sales)                   AS min_line_sales,\n       MAX(sales)                   AS max_line_sales\nFROM order_item;",
+  "columns": [
+   "order_lines",
+   "orders",
+   "total_sales",
+   "total_profit",
+   "avg_discount_pct",
+   "min_line_sales",
+   "max_line_sales"
+  ],
+  "rows": [
+   [
+    51290,
+    25754,
+    12642501.91,
+    1467457.29,
+    14.3,
+    0.444,
+    22638.48
+   ]
+  ],
+  "row_count": 1
+ },
+ {
+  "label": "B2",
+  "title": "Sub-categories with total profit below zero (GROUP BY + HAVING).",
+  "sql": "SELECT sc.sub_category_name, ROUND(SUM(oi.profit), 2) AS profit\nFROM order_item oi\nJOIN product p       ON p.product_id = oi.product_id\nJOIN sub_category sc ON sc.sub_category_id = p.sub_category_id\nGROUP BY sc.sub_category_name\nHAVING SUM(oi.profit) < 0;",
+  "columns": [
+   "sub_category_name",
+   "profit"
+  ],
+  "rows": [
+   [
+    "Tables",
+    -64083.39
+   ]
+  ],
+  "row_count": 1
+ },
+ {
+  "label": "B3",
+  "title": "Average shipping days per ship mode (date functions).",
+  "sql": "SELECT sm.ship_mode_name,\n       ROUND(AVG(julianday(o.ship_date) - julianday(o.order_date)), 2) AS avg_days,\n       MIN(julianday(o.ship_date) - julianday(o.order_date))           AS min_days,\n       MAX(julianday(o.ship_date) - julianday(o.order_date))           AS max_days\nFROM orders o JOIN ship_mode sm ON sm.ship_mode_id = o.ship_mode_id\nGROUP BY sm.ship_mode_name\nORDER BY avg_days;",
+  "columns": [
+   "ship_mode_name",
+   "avg_days",
+   "min_days",
+   "max_days"
+  ],
+  "rows": [
+   [
+    "Same Day",
+    0.04,
+    0.0,
+    1.0
+   ],
+   [
+    "First Class",
+    2.19,
+    1.0,
+    3.0
+   ],
+   [
+    "Second Class",
+    3.22,
+    2.0,
+    5.0
+   ],
+   [
+    "Standard Class",
+    5.0,
+    4.0,
+    7.0
+   ]
+  ],
+  "row_count": 4
+ },
+ {
+  "label": "C1",
+  "title": "INNER JOIN: top 10 countries by sales.",
+  "sql": "SELECT co.country_name, ROUND(SUM(oi.sales), 0) AS sales\nFROM order_item oi\nJOIN orders o   ON o.order_id = oi.order_id\nJOIN city ci    ON ci.city_id = o.city_id\nJOIN state st   ON st.state_id = ci.state_id\nJOIN country co ON co.country_id = st.country_id\nGROUP BY co.country_name\nORDER BY sales DESC\nLIMIT 10;",
+  "columns": [
+   "country_name",
+   "sales"
+  ],
+  "rows": [
+   [
+    "United States",
+    2297201.0
+   ],
+   [
+    "Australia",
+    925236.0
+   ],
+   [
+    "France",
+    858931.0
+   ],
+   [
+    "China",
+    700562.0
+   ],
+   [
+    "Germany",
+    628840.0
+   ],
+   [
+    "Mexico",
+    622591.0
+   ],
+   [
+    "India",
+    589650.0
+   ],
+   [
+    "United Kingdom",
+    528576.0
+   ],
+   [
+    "Indonesia",
+    404887.0
+   ],
+   [
+    "Brazil",
+    361106.0
+   ]
+  ],
+  "row_count": 10
+ },
+ {
+  "label": "C2",
+  "title": "LEFT JOIN: customers with NO orders in 2014 (inactive in the last year).",
+  "sql": "SELECT c.customer_code, c.customer_name\nFROM customer c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\n                  AND o.order_date >= '2014-01-01'\nWHERE o.order_id IS NULL\nORDER BY c.customer_name;",
+  "columns": [
+   "customer_code",
+   "customer_name"
+  ],
+  "rows": [
+   [
+    "AB-15",
+    "Aaron Bergman"
+   ],
+   [
+    "AH-30",
+    "Aaron Hawkins"
+   ],
+   [
+    "AB-150",
+    "Aimee Bixby"
+   ],
+   [
+    "AH-210",
+    "Alan Hwang"
+   ],
+   [
+    "AS-240",
+    "Alan Shonely"
+   ],
+   [
+    "BF-1005",
+    "Barry Franz"
+   ],
+   [
+    "BG-1035",
+    "Barry Gonzalez"
+   ],
+   [
+    "BP-1290",
+    "Beth Paige"
+   ],
+   [
+    "BE-1335",
+    "Bill Eplett"
+   ],
+   [
+    "BD-1500",
+    "Bradley Drucker"
+   ],
+   [
+    "BM-1650",
+    "Brian Moss"
+   ],
+   [
+    "CW-1905",
+    "Carl Weiss"
+   ],
+   [
+    "CT-1995",
+    "Carol Triggs"
+   ],
+   [
+    "CG-2040",
+    "Catherine Glotzbach"
+   ],
+   [
+    "CC-2145",
+    "Charles Crestani"
+   ],
+   [
+    "CP-2340",
+    "Christine Phan"
+   ],
+   [
+    "CM-2385",
+    "Christopher Martinez"
+   ],
+   [
+    "CB-2415",
+    "Christy Brittain"
+   ],
+   [
+    "CC-2430",
+    "Chuck Clark"
+   ],
+   [
+    "CY-2745",
+    "Craig Yedwab"
+   ],
+   [
+    "DK-2985",
+    "Darren Koutras"
+   ],
+   [
+    "DW-3195",
+    "David Wiener"
+   ],
+   [
+    "DB-3210",
+    "Dean Braden"
+   ],
+   [
+    "DC-3285",
+    "Debra Catini"
+   ],
+   [
+    "DL-3330",
+    "Denise Leinenbach"
+   ],
+   [
+    "DB-3360",
+    "Dennis Bolton"
+   ],
+   [
+    "DB-3405",
+    "Denny Blanton"
+   ],
+   [
+    "EB-3705",
+    "Ed Braxton"
+   ],
+   [
+    "EM-3825",
+    "Elizabeth Moffitt"
+   ],
+   [
+    "EB-3870",
+    "Emily Burns"
+   ],
+   [
+    "FC-4245",
+    "Frank Carlisle"
+   ],
+   [
+    "HM-4980",
+    "Henry MacAllister"
+   ],
+   [
+    "HF-4995",
+    "Herbert Flentye"
+   ],
+   [
+    "JK-5205",
+    "Jamie Kunitz"
+   ],
+   [
+    "JK-5325",
+    "Jason Klamczynski"
+   ],
+   [
+    "JF-5565",
+    "Jill Fjeld"
+   ],
+   [
+    "JS-5595",
+    "Jill Stevenson"
+   ],
+   [
+    "JK-5730",
+    "Joe Kamberova"
+   ],
+   [
+    "JL-5850",
+    "John Lucas"
+   ],
+   [
+    "KM-6225",
+    "Kalyca Meade"
+   ],
+   [
+    "KD-6270",
+    "Karen Daniels"
+   ],
+   [
+    "KB-6405",
+    "Katrina Bavinger"
+   ],
+   [
+    "KD-6495",
+    "Keith Dawkins"
+   ],
+   [
+    "KB-6585",
+    "Ken Black"
+   ],
+   [
+    "LR-6915",
+    "Lena Radford"
+   ],
+   [
+    "LS-7200",
+    "Luke Schmidt"
+   ],
+   [
+    "MH-7290",
+    "Marc Harrigan"
+   ],
+   [
+    "MP-7470",
+    "Mark Packer"
+   ],
+   [
+    "MV-7485",
+    "Mark Van Huff"
+   ],
+   [
+    "MC-7635",
+    "Matthew Clasen"
+   ],
+   [
+    "MG-7650",
+    "Matthew Grinstein"
+   ],
+   [
+    "MG-7875",
+    "Michael Grace"
+   ],
+   [
+    "MG-7890",
+    "Michael Granlund"
+   ],
+   [
+    "ME-8010",
+    "Michelle Ellison"
+   ],
+   [
+    "NL-8310",
+    "Nancy Lomonaco"
+   ],
+   [
+    "NB-18580",
+    "Nicole Brennan"
+   ],
+   [
+    "NB-8580",
+    "Nicole Brennan"
+   ],
+   [
+    "NF-8595",
+    "Nicole Fjeld"
+   ],
+   [
+    "NC-8625",
+    "Noah Childs"
+   ],
+   [
+    "ON-8715",
+    "Odella Nelson"
+   ],
+   [
+    "PC-9000",
+    "Pauline Chand"
+   ],
+   [
+    "PK-9075",
+    "Pete Kriz"
+   ],
+   [
+    "RH-9510",
+    "Rick Huthwaite"
+   ],
+   [
+    "RB-9570",
+    "Rob Beeghly"
+   ],
+   [
+    "RW-9630",
+    "Rob Williams"
+   ],
+   [
+    "RC-9825",
+    "Roy Collins"
+   ],
+   [
+    "RP-9855",
+    "Roy Phan"
+   ],
+   [
+    "SZ-10035",
+    "Sam Zeldin"
+   ],
+   [
+    "SG-10080",
+    "Sandra Glassco"
+   ],
+   [
+    "SO-10335",
+    "Sean O'Donnell"
+   ],
+   [
+    "SS-10515",
+    "Shirley Schmidt"
+   ],
+   [
+    "SC-10575",
+    "Sonia Cooley"
+   ],
+   [
+    "SP-10860",
+    "Sung Pak"
+   ],
+   [
+    "SG-10890",
+    "Susan Gilcrest"
+   ],
+   [
+    "TP-11415",
+    "Tom Prescott"
+   ],
+   [
+    "TZ-11445",
+    "Tom Zandusky"
+   ],
+   [
+    "TC-11535",
+    "Tracy Collins"
+   ],
+   [
+    "TH-11550",
+    "Tracy Hopkins"
+   ],
+   [
+    "TB-11625",
+    "Trudy Brown"
+   ]
+  ],
+  "row_count": 79
+ },
+ {
+  "label": "C3",
+  "title": "CROSS JOIN (Cartesian product) + LEFT JOIN: every segment x category combination, including combinations with zero sales.",
+  "sql": "SELECT sg.segment_name, ca.category_name,\n       ROUND(COALESCE(SUM(v.sales), 0), 0) AS sales\nFROM segment sg\nCROSS JOIN category ca\nLEFT JOIN v_order_lines v ON v.segment_name = sg.segment_name\n                         AND v.category_name = ca.category_name\nGROUP BY sg.segment_name, ca.category_name\nORDER BY sg.segment_name, ca.category_name;",
+  "columns": [
+   "segment_name",
+   "category_name",
+   "sales"
+  ],
+  "rows": [
+   [
+    "Consumer",
+    "Furniture",
+    2128396.0
+   ],
+   [
+    "Consumer",
+    "Office Supplies",
+    1952514.0
+   ],
+   [
+    "Consumer",
+    "Technology",
+    2427040.0
+   ],
+   [
+    "Corporate",
+    "Furniture",
+    1264520.0
+   ],
+   [
+    "Corporate",
+    "Office Supplies",
+    1142386.0
+   ],
+   [
+    "Corporate",
+    "Technology",
+    1417791.0
+   ],
+   [
+    "Home Office",
+    "Furniture",
+    717959.0
+   ],
+   [
+    "Home Office",
+    "Office Supplies",
+    692170.0
+   ],
+   [
+    "Home Office",
+    "Technology",
+    899726.0
+   ]
+  ],
+  "row_count": 9
+ },
+ {
+  "label": "C4",
+  "title": "Self join: pairs of different products bought in the same order (most frequent sub-category pairs).",
+  "sql": "SELECT s1.sub_category_name AS sub_a, s2.sub_category_name AS sub_b,\n       COUNT(*) AS times_together\nFROM order_item a\nJOIN order_item b    ON b.order_id = a.order_id AND b.product_id > a.product_id\nJOIN product pa      ON pa.product_id = a.product_id\nJOIN product pb      ON pb.product_id = b.product_id\nJOIN sub_category s1 ON s1.sub_category_id = pa.sub_category_id\nJOIN sub_category s2 ON s2.sub_category_id = pb.sub_category_id\nWHERE s1.sub_category_name < s2.sub_category_name\nGROUP BY sub_a, sub_b\nORDER BY times_together DESC\nLIMIT 10;",
+  "columns": [
+   "sub_a",
+   "sub_b",
+   "times_together"
+  ],
+  "rows": [
+   [
+    "Binders",
+    "Storage",
+    1171
+   ],
+   [
+    "Art",
+    "Binders",
+    941
+   ],
+   [
+    "Art",
+    "Storage",
+    931
+   ],
+   [
+    "Binders",
+    "Paper",
+    842
+   ],
+   [
+    "Binders",
+    "Phones",
+    814
+   ],
+   [
+    "Paper",
+    "Storage",
+    636
+   ],
+   [
+    "Art",
+    "Phones",
+    607
+   ],
+   [
+    "Chairs",
+    "Storage",
+    595
+   ],
+   [
+    "Furnishings",
+    "Storage",
+    563
+   ],
+   [
+    "Art",
+    "Paper",
+    541
+   ]
+  ],
+  "row_count": 10
+ },
+ {
+  "label": "D1",
+  "title": "Non-correlated subquery with IN: customers who bought any 'Tables'.",
+  "sql": "SELECT customer_code, customer_name\nFROM customer\nWHERE customer_id IN (\n    SELECT o.customer_id\n    FROM orders o\n    JOIN order_item oi   ON oi.order_id = o.order_id\n    JOIN product p       ON p.product_id = oi.product_id\n    JOIN sub_category sc ON sc.sub_category_id = p.sub_category_id\n    WHERE sc.sub_category_name = 'Tables')\nORDER BY customer_name\nLIMIT 15;",
+  "columns": [
+   "customer_code",
+   "customer_name"
+  ],
+  "rows": [
+   [
+    "AS-10045",
+    "Aaron Smayling"
+   ],
+   [
+    "AB-10060",
+    "Adam Bellavance"
+   ],
+   [
+    "AH-10075",
+    "Adam Hart"
+   ],
+   [
+    "AS-10090",
+    "Adam Shillingsburg"
+   ],
+   [
+    "AB-10105",
+    "Adrian Barton"
+   ],
+   [
+    "AH-10120",
+    "Adrian Hane"
+   ],
+   [
+    "AD-10180",
+    "Alan Dominguez"
+   ],
+   [
+    "AH-10195",
+    "Alan Haines"
+   ],
+   [
+    "AH-10210",
+    "Alan Hwang"
+   ],
+   [
+    "AS-10240",
+    "Alan Shonely"
+   ],
+   [
+    "AB-10255",
+    "Alejandro Ballentine"
+   ],
+   [
+    "AS-10285",
+    "Alejandro Savely"
+   ],
+   [
+    "AG-10300",
+    "Aleksandra Gannaway"
+   ],
+   [
+    "AG-300",
+    "Aleksandra Gannaway"
+   ],
+   [
+    "AG-10330",
+    "Alex Grayson"
+   ]
+  ],
+  "row_count": 15
+ },
+ {
+  "label": "D2",
+  "title": "Correlated subquery: products whose average line sales are higher than the average of their own sub-category.",
+  "sql": "SELECT p.product_name, sc.sub_category_name,\n       ROUND(AVG(oi.sales), 2) AS avg_sales\nFROM product p\nJOIN order_item oi   ON oi.product_id = p.product_id\nJOIN sub_category sc ON sc.sub_category_id = p.sub_category_id\nGROUP BY p.product_id\nHAVING AVG(oi.sales) > (\n    SELECT AVG(oi2.sales)\n    FROM order_item oi2 JOIN product p2 ON p2.product_id = oi2.product_id\n    WHERE p2.sub_category_id = p.sub_category_id)\nORDER BY avg_sales DESC\nLIMIT 10;",
+  "columns": [
+   "product_name",
+   "sub_category_name",
+   "avg_sales"
+  ],
+  "rows": [
+   [
+    "Cisco TelePresence System EX90 Videoconferencing Unit",
+    "Machines",
+    22638.48
+   ],
+   [
+    "Canon imageCLASS 2200 Advanced Copier",
+    "Copiers",
+    12319.96
+   ],
+   [
+    "Cubify CubeX 3D Printer Triple Head Print",
+    "Machines",
+    7999.98
+   ],
+   [
+    "3D Systems Cube Printer, 2nd Generation, Magenta",
+    "Machines",
+    7149.94
+   ],
+   [
+    "HP Designjet T520 Inkjet Large Format Printer - 24\" Color",
+    "Machines",
+    6124.97
+   ],
+   [
+    "High Speed Automatic Electric Letter Opener",
+    "Supplies",
+    5676.77
+   ],
+   [
+    "Barricks Conference Table, Fully Assembled",
+    "Tables",
+    5451.3
+   ],
+   [
+    "Ibico EPK-21 Electric Binding System",
+    "Binders",
+    5291.97
+   ],
+   [
+    "Chromcraft Conference Table, Fully Assembled",
+    "Tables",
+    5244.84
+   ],
+   [
+    "Lesro Conference Table, Adjustable Height",
+    "Tables",
+    4298.85
+   ]
+  ],
+  "row_count": 10
+ },
+ {
+  "label": "D3",
+  "title": "EXISTS: customers who placed at least one Critical order shipped Same Day.",
+  "sql": "SELECT c.customer_code, c.customer_name\nFROM customer c\nWHERE EXISTS (\n    SELECT 1 FROM orders o\n    JOIN ship_mode sm      ON sm.ship_mode_id = o.ship_mode_id\n    JOIN order_priority op ON op.priority_id = o.priority_id\n    WHERE o.customer_id = c.customer_id\n      AND sm.ship_mode_name = 'Same Day' AND op.priority_name = 'Critical')\nORDER BY c.customer_name\nLIMIT 15;",
+  "columns": [
+   "customer_code",
+   "customer_name"
+  ],
+  "rows": [
+   [
+    "AB-10015",
+    "Aaron Bergman"
+   ],
+   [
+    "AH-10030",
+    "Aaron Hawkins"
+   ],
+   [
+    "AH-10075",
+    "Adam Hart"
+   ],
+   [
+    "AS-10090",
+    "Adam Shillingsburg"
+   ],
+   [
+    "AS-10135",
+    "Adrian Shami"
+   ],
+   [
+    "AS-10240",
+    "Alan Shonely"
+   ],
+   [
+    "AS-10285",
+    "Alejandro Savely"
+   ],
+   [
+    "AG-330",
+    "Alex Grayson"
+   ],
+   [
+    "AR-10345",
+    "Alex Russell"
+   ],
+   [
+    "AM-360",
+    "Alice McCarthy"
+   ],
+   [
+    "AG-10390",
+    "Allen Goldenen"
+   ],
+   [
+    "AG-10495",
+    "Andrew Gjertsen"
+   ],
+   [
+    "AR-10510",
+    "Andrew Roberts"
+   ],
+   [
+    "AH-10585",
+    "Angele Hood"
+   ],
+   [
+    "AA-10645",
+    "Anna Andreadi"
+   ]
+  ],
+  "row_count": 15
+ },
+ {
+  "label": "D4",
+  "title": "NOT EXISTS: products that were never sold with a discount.",
+  "sql": "SELECT COUNT(*) AS never_discounted_products\nFROM product p\nWHERE NOT EXISTS (SELECT 1 FROM order_item oi\n                  WHERE oi.product_id = p.product_id AND oi.discount > 0);",
+  "columns": [
+   "never_discounted_products"
+  ],
+  "rows": [
+   [
+    2154
+   ]
+  ],
+  "row_count": 1
+ },
+ {
+  "label": "D5",
+  "title": "\"> ALL\" -- SQLite does not support ANY/ALL, so it is rewritten with MAX: x > ALL (S)  is equivalent to  x > (SELECT MAX(...) FROM S). Order lines more profitable than EVERY line of the Furniture category.",
+  "sql": "SELECT row_id, product_name, category_name, profit\nFROM v_order_lines\nWHERE profit > (SELECT MAX(profit) FROM v_order_lines WHERE category_name = 'Furniture')\nORDER BY profit DESC;",
+  "columns": [
+   "row_id",
+   "product_name",
+   "category_name",
+   "profit"
+  ],
+  "rows": [
+   [
+    38123,
+    "Canon imageCLASS 2200 Advanced Copier",
+    "Technology",
+    8399.976
+   ],
+   [
+    39450,
+    "Canon imageCLASS 2200 Advanced Copier",
+    "Technology",
+    6719.9808
+   ],
+   [
+    35487,
+    "Canon imageCLASS 2200 Advanced Copier",
+    "Technology",
+    5039.9856
+   ],
+   [
+    40336,
+    "GBC Ibimaster 500 Manual ProClick Binding System",
+    "Office Supplies",
+    4946.37
+   ],
+   [
+    35395,
+    "Ibico EPK-21 Electric Binding System",
+    "Office Supplies",
+    4630.4755
+   ],
+   [
+    12069,
+    "Hoover Stove, Red",
+    "Office Supplies",
+    3979.08
+   ],
+   [
+    33920,
+    "Canon imageCLASS 2200 Advanced Copier",
+    "Technology",
+    3919.9888
+   ],
+   [
+    31806,
+    "Fellowes PB500 Electric Punch Plastic Comb Binding Machine with Manual Bind",
+    "Office Supplies",
+    3177.475
+   ],
+   [
+    27720,
+    "Samsung Smart Phone, VoIP",
+    "Technology",
+    2939.31
+   ],
+   [
+    23212,
+    "Apple Smart Phone, with Caller ID",
+    "Technology",
+    2817.99
+   ],
+   [
+    39785,
+    "HP Designjet T520 Inkjet Large Format Printer - 24\" Color",
+    "Technology",
+    2799.984
+   ],
+   [
+    50788,
+    "Canon Wireless Fax, Laser",
+    "Technology",
+    2597.28
+   ],
+   [
+    38963,
+    "Hewlett Packard LaserJet 3310 Copier",
+    "Technology",
+    2591.9568
+   ],
+   [
+    37817,
+    "GBC DocuBind P400 Electric Binding System",
+    "Office Supplies",
+    2504.2216
+   ],
+   [
+    13560,
+    "Hamilton Beach Stove, Silver",
+    "Office Supplies",
+    2476.44
+   ],
+   [
+    12383,
+    "Nokia Smart Phone, Full Size",
+    "Technology",
+    2461.32
+   ],
+   [
+    30958,
+    "Motorola Smart Phone, Full Size",
+    "Technology",
+    2447.1
+   ],
+   [
+    32382,
+    "Ativa V4110MDD Micro-Cut Shredder",
+    "Technology",
+    2400.9657
+   ],
+   [
+    35574,
+    "3D Systems Cube Printer, 2nd Generation, Magenta",
+    "Technology",
+    2365.9818
+   ]
+  ],
+  "row_count": 19
+ },
+ {
+  "label": "D6",
+  "title": "\"> ANY\" rewritten with MIN: x > ANY (S)  is equivalent to  x > (SELECT MIN(...) FROM S). Markets whose average discount is higher than at least one US region's average.",
+  "sql": "SELECT market_name, ROUND(AVG(discount), 3) AS avg_discount\nFROM v_order_lines\nGROUP BY market_name\nHAVING AVG(discount) > (SELECT MIN(d) FROM (\n          SELECT AVG(discount) AS d FROM v_order_lines\n          WHERE market_name = 'US' GROUP BY region_name));",
+  "columns": [
+   "market_name",
+   "avg_discount"
+  ],
+  "rows": [
+   [
+    "APAC",
+    0.149
+   ],
+   [
+    "Africa",
+    0.157
+   ],
+   [
+    "EMEA",
+    0.196
+   ],
+   [
+    "LATAM",
+    0.136
+   ],
+   [
+    "US",
+    0.156
+   ]
+  ],
+  "row_count": 5
+ },
+ {
+  "label": "D7",
+  "title": "Subquery in FROM (derived table): average order value per segment.",
+  "sql": "SELECT segment_name, ROUND(AVG(order_value), 2) AS avg_order_value\nFROM (SELECT o.order_id, sg.segment_name, SUM(oi.sales) AS order_value\n      FROM orders o\n      JOIN order_item oi ON oi.order_id = o.order_id\n      JOIN customer c    ON c.customer_id = o.customer_id\n      JOIN segment sg    ON sg.segment_id = c.segment_id\n      GROUP BY o.order_id) t\nGROUP BY segment_name\nORDER BY avg_order_value DESC;",
+  "columns": [
+   "segment_name",
+   "avg_order_value"
+  ],
+  "rows": [
+   [
+    "Corporate",
+    494.66
+   ],
+   [
+    "Home Office",
+    489.69
+   ],
+   [
+    "Consumer",
+    489.14
+   ]
+  ],
+  "row_count": 3
+ },
+ {
+  "label": "E1",
+  "title": "UNION: customers who were top-10 by sales OR top-10 by profit.",
+  "sql": "SELECT customer_name FROM (SELECT customer_name FROM v_customer_summary ORDER BY total_sales DESC LIMIT 10)\nUNION\nSELECT customer_name FROM (SELECT customer_name FROM v_customer_summary ORDER BY total_profit DESC LIMIT 10);",
+  "columns": [
+   "customer_name"
+  ],
+  "rows": [
+   [
+    "Adrian Barton"
+   ],
+   [
+    "Bart Watters"
+   ],
+   [
+    "Bill Eplett"
+   ],
+   [
+    "Greg Tran"
+   ],
+   [
+    "Harry Marie"
+   ],
+   [
+    "Hunter Lopez"
+   ],
+   [
+    "Penelope Sewall"
+   ],
+   [
+    "Raymond Buch"
+   ],
+   [
+    "Sanjit Chand"
+   ],
+   [
+    "Sanjit Engle"
+   ],
+   [
+    "Sean Miller"
+   ],
+   [
+    "Susan Pistek"
+   ],
+   [
+    "Tamara Chand"
+   ],
+   [
+    "Tom Ashbrook"
+   ],
+   [
+    "Zuschuss Carroll"
+   ]
+  ],
+  "row_count": 15
+ },
+ {
+  "label": "E2",
+  "title": "INTERSECT: customers who bought in BOTH 2011 and 2014 (retained customers).",
+  "sql": "SELECT COUNT(*) AS retained_customers FROM (\nSELECT customer_id FROM orders WHERE strftime('%Y', order_date) = '2011'\nINTERSECT\nSELECT customer_id FROM orders WHERE strftime('%Y', order_date) = '2014');",
+  "columns": [
+   "retained_customers"
+  ],
+  "rows": [
+   [
+    1256
+   ]
+  ],
+  "row_count": 1
+ },
+ {
+  "label": "E3",
+  "title": "EXCEPT: sub-categories sold in the EU market but never in Africa (empty = full coverage).",
+  "sql": "SELECT sub_category_name FROM v_order_lines WHERE market_name = 'EU'\nEXCEPT\nSELECT sub_category_name FROM v_order_lines WHERE market_name = 'Africa';",
+  "columns": [
+   "sub_category_name"
+  ],
+  "rows": [],
+  "row_count": 0
+ },
+ {
+  "label": "E4",
+  "title": "DIVISION: customers who bought from EVERY category pi_{customer,category}(Purchases) ÷ pi_{category}(Category) Implemented with double NOT EXISTS.",
+  "sql": "SELECT COUNT(*) AS customers_buying_all_categories\nFROM customer c\nWHERE NOT EXISTS (\n    SELECT 1 FROM category ca\n    WHERE NOT EXISTS (\n        SELECT 1 FROM orders o\n        JOIN order_item oi   ON oi.order_id = o.order_id\n        JOIN product p       ON p.product_id = oi.product_id\n        JOIN sub_category sc ON sc.sub_category_id = p.sub_category_id\n        WHERE o.customer_id = c.customer_id AND sc.category_id = ca.category_id));",
+  "columns": [
+   "customers_buying_all_categories"
+  ],
+  "rows": [
+   [
+    1352
+   ]
+  ],
+  "row_count": 1
+ },
+ {
+  "label": "E5",
+  "title": "DIVISION #2: customers who ordered in EVERY year 2011-2014.",
+  "sql": "SELECT c.customer_code, c.customer_name\nFROM customer c\nWHERE NOT EXISTS (\n    SELECT y FROM (SELECT DISTINCT strftime('%Y', order_date) AS y FROM orders) yrs\n    WHERE NOT EXISTS (SELECT 1 FROM orders o\n                      WHERE o.customer_id = c.customer_id\n                        AND strftime('%Y', o.order_date) = yrs.y))\nORDER BY c.customer_name\nLIMIT 15;",
+  "columns": [
+   "customer_code",
+   "customer_name"
+  ],
+  "rows": [
+   [
+    "AB-10015",
+    "Aaron Bergman"
+   ],
+   [
+    "AH-10030",
+    "Aaron Hawkins"
+   ],
+   [
+    "AS-10045",
+    "Aaron Smayling"
+   ],
+   [
+    "AB-10060",
+    "Adam Bellavance"
+   ],
+   [
+    "AB-60",
+    "Adam Bellavance"
+   ],
+   [
+    "AH-10075",
+    "Adam Hart"
+   ],
+   [
+    "AH-75",
+    "Adam Hart"
+   ],
+   [
+    "AS-10090",
+    "Adam Shillingsburg"
+   ],
+   [
+    "AB-10105",
+    "Adrian Barton"
+   ],
+   [
+    "AB-105",
+    "Adrian Barton"
+   ],
+   [
+    "AH-10120",
+    "Adrian Hane"
+   ],
+   [
+    "AS-10135",
+    "Adrian Shami"
+   ],
+   [
+    "AB-10150",
+    "Aimee Bixby"
+   ],
+   [
+    "AB-10165",
+    "Alan Barnes"
+   ],
+   [
+    "AB-165",
+    "Alan Barnes"
+   ]
+  ],
+  "row_count": 15
+ },
+ {
+  "label": "E6",
+  "title": "Lossless-join check: joining the normalized tables back gives exactly the raw rows (the count must be 0).",
+  "sql": "SELECT COUNT(*) AS rows_lost FROM (\n    SELECT CAST(\"Row ID\" AS INTEGER), \"Order ID\", \"Customer ID\", \"Product ID\", \"Product Name\",\n           \"City\", \"Country\", \"Market\", \"Region\", CAST(\"Sales\" AS REAL)\n    FROM raw_data\n    EXCEPT\n    SELECT row_id, order_code, customer_code, product_code, product_name,\n           city_name, country_name, market_name, region_name, sales\n    FROM v_order_lines);",
+  "columns": [
+   "rows_lost"
+  ],
+  "rows": [
+   [
+    0
+   ]
+  ],
+  "row_count": 1
+ },
+ {
+  "label": "RQ1",
+  "title": "Which markets and categories bring the most profit, and which sub-categories lose money in which markets?",
+  "sql": "SELECT market_name,\n       ROUND(SUM(sales), 0)                      AS sales,\n       ROUND(SUM(profit), 0)                     AS profit,\n       ROUND(100.0 * SUM(profit) / SUM(sales), 1) AS margin_pct\nFROM v_order_lines\nGROUP BY market_name\nORDER BY profit DESC;",
+  "columns": [
+   "market_name",
+   "sales",
+   "profit",
+   "margin_pct"
+  ],
+  "rows": [
+   [
+    "APAC",
+    3585744.0,
+    436000.0,
+    12.2
+   ],
+   [
+    "EU",
+    2938089.0,
+    372830.0,
+    12.7
+   ],
+   [
+    "US",
+    2297201.0,
+    286397.0,
+    12.5
+   ],
+   [
+    "LATAM",
+    2164605.0,
+    221643.0,
+    10.2
+   ],
+   [
+    "Africa",
+    783773.0,
+    88872.0,
+    11.3
+   ],
+   [
+    "EMEA",
+    806161.0,
+    43898.0,
+    5.4
+   ],
+   [
+    "Canada",
+    66928.0,
+    17817.0,
+    26.6
+   ]
+  ],
+  "row_count": 7
+ },
+ {
+  "label": "RQ1.2",
+  "title": "Which markets and categories bring the most profit, and which sub-categories lose money in which markets?",
+  "sql": "SELECT category_name,\n       ROUND(SUM(sales), 0) AS sales, ROUND(SUM(profit), 0) AS profit,\n       ROUND(100.0 * SUM(profit) / SUM(sales), 1) AS margin_pct\nFROM v_order_lines\nGROUP BY category_name\nORDER BY profit DESC;",
+  "columns": [
+   "category_name",
+   "sales",
+   "profit",
+   "margin_pct"
+  ],
+  "rows": [
+   [
+    "Technology",
+    4744557.0,
+    663779.0,
+    14.0
+   ],
+   [
+    "Office Supplies",
+    3787070.0,
+    518474.0,
+    13.7
+   ],
+   [
+    "Furniture",
+    4110874.0,
+    285205.0,
+    6.9
+   ]
+  ],
+  "row_count": 3
+ },
+ {
+  "label": "RQ1.3",
+  "title": "Which markets and categories bring the most profit, and which sub-categories lose money in which markets?",
+  "sql": "SELECT market_name, sub_category_name, ROUND(SUM(profit), 0) AS profit\nFROM v_order_lines\nGROUP BY market_name, sub_category_name\nHAVING SUM(profit) < 0\nORDER BY profit;",
+  "columns": [
+   "market_name",
+   "sub_category_name",
+   "profit"
+  ],
+  "rows": [
+   [
+    "EU",
+    "Tables",
+    -20998.0
+   ],
+   [
+    "APAC",
+    "Tables",
+    -20129.0
+   ],
+   [
+    "US",
+    "Tables",
+    -17725.0
+   ],
+   [
+    "LATAM",
+    "Tables",
+    -12306.0
+   ],
+   [
+    "US",
+    "Bookcases",
+    -3473.0
+   ],
+   [
+    "US",
+    "Supplies",
+    -1189.0
+   ],
+   [
+    "EMEA",
+    "Chairs",
+    -610.0
+   ]
+  ],
+  "row_count": 7
+ },
+ {
+  "label": "RQ2",
+  "title": "How does the discount level affect profitability?",
+  "sql": "SELECT CASE WHEN discount = 0    THEN '0%'\n            WHEN discount <= 0.1 THEN '1-10%'\n            WHEN discount <= 0.2 THEN '11-20%'\n            WHEN discount <= 0.3 THEN '21-30%'\n            WHEN discount <= 0.5 THEN '31-50%'\n            ELSE '>50%' END                        AS discount_band,\n       COUNT(*)                                    AS lines,\n       ROUND(SUM(sales), 0)                        AS sales,\n       ROUND(SUM(profit), 0)                       AS profit,\n       ROUND(100.0 * SUM(profit) / SUM(sales), 1)  AS margin_pct,\n       ROUND(100.0 * SUM(profit < 0) / COUNT(*), 1) AS loss_lines_pct\nFROM order_item\nGROUP BY discount_band\nORDER BY MIN(discount);",
+  "columns": [
+   "discount_band",
+   "lines",
+   "sales",
+   "profit",
+   "margin_pct",
+   "loss_lines_pct"
+  ],
+  "rows": [
+   [
+    "0%",
+    29009,
+    6992411.0,
+    1770695.0,
+    25.3,
+    0.0
+   ],
+   [
+    "1-10%",
+    4679,
+    1962619.0,
+    338189.0,
+    17.2,
+    19.3
+   ],
+   [
+    "11-20%",
+    6274,
+    1757261.0,
+    173255.0,
+    9.9,
+    23.3
+   ],
+   [
+    "21-30%",
+    967,
+    382555.0,
+    -21156.0,
+    -5.5,
+    62.2
+   ],
+   [
+    "31-50%",
+    6189,
+    1176031.0,
+    -380945.0,
+    -32.4,
+    87.4
+   ],
+   [
+    ">50%",
+    4172,
+    371625.0,
+    -412582.0,
+    -111.0,
+    100.0
+   ]
+  ],
+  "row_count": 6
+ },
+ {
+  "label": "RQ3",
+  "title": "How did sales and profit change over time? (year-over-year growth, window function LAG)",
+  "sql": "WITH yearly AS (\n    SELECT strftime('%Y', order_date) AS yr,\n           SUM(sales) AS sales, SUM(profit) AS profit,\n           COUNT(DISTINCT order_id) AS orders\n    FROM v_order_lines GROUP BY yr)\nSELECT yr, orders, ROUND(sales, 0) AS sales, ROUND(profit, 0) AS profit,\n       ROUND(100.0 * (sales - LAG(sales) OVER (ORDER BY yr)) / LAG(sales) OVER (ORDER BY yr), 1) AS sales_growth_pct\nFROM yearly ORDER BY yr;",
+  "columns": [
+   "yr",
+   "orders",
+   "sales",
+   "profit",
+   "sales_growth_pct"
+  ],
+  "rows": [
+   [
+    "2011",
+    4516,
+    2259451.0,
+    248941.0,
+    null
+   ],
+   [
+    "2012",
+    5480,
+    2677439.0,
+    307415.0,
+    18.5
+   ],
+   [
+    "2013",
+    6890,
+    3405746.0,
+    406935.0,
+    27.2
+   ],
+   [
+    "2014",
+    8868,
+    4299866.0,
+    504166.0,
+    26.3
+   ]
+  ],
+  "row_count": 4
+ },
+ {
+  "label": "RQ3.2",
+  "title": "How did sales and profit change over time? (year-over-year growth, window function LAG)",
+  "sql": "SELECT strftime('%m', order_date) AS month, ROUND(SUM(sales), 0) AS sales\nFROM v_order_lines GROUP BY month ORDER BY month;",
+  "columns": [
+   "month",
+   "sales"
+  ],
+  "rows": [
+   [
+    "01",
+    675134.0
+   ],
+   [
+    "02",
+    543739.0
+   ],
+   [
+    "03",
+    770501.0
+   ],
+   [
+    "04",
+    698561.0
+   ],
+   [
+    "05",
+    904012.0
+   ],
+   [
+    "06",
+    1269717.0
+   ],
+   [
+    "07",
+    749382.0
+   ],
+   [
+    "08",
+    1293833.0
+   ],
+   [
+    "09",
+    1437380.0
+   ],
+   [
+    "10",
+    1168184.0
+   ],
+   [
+    "11",
+    1551277.0
+   ],
+   [
+    "12",
+    1580781.0
+   ]
+  ],
+  "row_count": 12
+ },
+ {
+  "label": "RQ4",
+  "title": "Is shipping fast and cheap for urgent orders? (priority x ship mode)",
+  "sql": "SELECT op.priority_name, sm.ship_mode_name,\n       COUNT(DISTINCT o.order_id) AS orders,\n       ROUND(AVG(julianday(o.ship_date) - julianday(o.order_date)), 2) AS avg_ship_days,\n       ROUND(100.0 * SUM(oi.shipping_cost) / SUM(oi.sales), 1)          AS ship_cost_pct_of_sales\nFROM orders o\nJOIN order_item oi     ON oi.order_id = o.order_id\nJOIN order_priority op ON op.priority_id = o.priority_id\nJOIN ship_mode sm      ON sm.ship_mode_id = o.ship_mode_id\nGROUP BY op.priority_rank, sm.ship_mode_name\nORDER BY op.priority_rank DESC, avg_ship_days;",
+  "columns": [
+   "priority_name",
+   "ship_mode_name",
+   "orders",
+   "avg_ship_days",
+   "ship_cost_pct_of_sales"
+  ],
+  "rows": [
+   [
+    "Critical",
+    "Same Day",
+    357,
+    0.03,
+    26.3
+   ],
+   [
+    "Critical",
+    "First Class",
+    896,
+    2.15,
+    25.3
+   ],
+   [
+    "Critical",
+    "Second Class",
+    720,
+    2.31,
+    21.1
+   ],
+   [
+    "High",
+    "Same Day",
+    642,
+    0.04,
+    16.0
+   ],
+   [
+    "High",
+    "First Class",
+    1761,
+    2.1,
+    16.2
+   ],
+   [
+    "High",
+    "Second Class",
+    2001,
+    2.9,
+    13.1
+   ],
+   [
+    "High",
+    "Standard Class",
+    3426,
+    4.26,
+    11.7
+   ],
+   [
+    "Medium",
+    "Same Day",
+    350,
+    0.04,
+    10.8
+   ],
+   [
+    "Medium",
+    "First Class",
+    1190,
+    2.33,
+    11.7
+   ],
+   [
+    "Medium",
+    "Second Class",
+    2425,
+    3.78,
+    8.7
+   ],
+   [
+    "Medium",
+    "Standard Class",
+    10771,
+    5.07,
+    6.6
+   ],
+   [
+    "Low",
+    "Standard Class",
+    1215,
+    6.48,
+    11.6
+   ]
+  ],
+  "row_count": 12
+ },
+ {
+  "label": "RQ5",
+  "title": "Which customer segments are most valuable, and how concentrated is profit?",
+  "sql": "SELECT segment_name,\n       COUNT(*)                         AS customers,\n       ROUND(SUM(total_sales), 0)       AS sales,\n       ROUND(SUM(total_profit), 0)      AS profit,\n       ROUND(AVG(total_sales), 0)       AS avg_sales_per_customer,\n       ROUND(AVG(orders_count), 1)      AS avg_orders_per_customer\nFROM v_customer_summary\nGROUP BY segment_name\nORDER BY profit DESC;",
+  "columns": [
+   "segment_name",
+   "customers",
+   "sales",
+   "profit",
+   "avg_sales_per_customer",
+   "avg_orders_per_customer"
+  ],
+  "rows": [
+   [
+    "Consumer",
+    818,
+    6507949.0,
+    749240.0,
+    7956.0,
+    16.3
+   ],
+   [
+    "Corporate",
+    476,
+    3824697.0,
+    441208.0,
+    8035.0,
+    16.2
+   ],
+   [
+    "Home Office",
+    296,
+    2309855.0,
+    277009.0,
+    7804.0,
+    15.9
+   ]
+  ],
+  "row_count": 3
+ },
+ {
+  "label": "RQ5.2",
+  "title": "Which customer segments are most valuable, and how concentrated is profit?",
+  "sql": "WITH ranked AS (\n    SELECT total_profit,\n           NTILE(10) OVER (ORDER BY total_profit DESC) AS decile\n    FROM v_customer_summary)\nSELECT decile, COUNT(*) AS customers, ROUND(SUM(total_profit), 0) AS profit,\n       ROUND(100.0 * SUM(total_profit) / (SELECT SUM(total_profit) FROM v_customer_summary), 1) AS share_pct\nFROM ranked GROUP BY decile ORDER BY decile;",
+  "columns": [
+   "decile",
+   "customers",
+   "profit",
+   "share_pct"
+  ],
+  "rows": [
+   [
+    1,
+    159,
+    583013.0,
+    39.7
+   ],
+   [
+    2,
+    159,
+    348064.0,
+    23.7
+   ],
+   [
+    3,
+    159,
+    256658.0,
+    17.5
+   ],
+   [
+    4,
+    159,
+    187131.0,
+    12.8
+   ],
+   [
+    5,
+    159,
+    121844.0,
+    8.3
+   ],
+   [
+    6,
+    159,
+    73238.0,
+    5.0
+   ],
+   [
+    7,
+    159,
+    39785.0,
+    2.7
+   ],
+   [
+    8,
+    159,
+    14616.0,
+    1.0
+   ],
+   [
+    9,
+    159,
+    -15891.0,
+    -1.1
+   ],
+   [
+    10,
+    159,
+    -141001.0,
+    -9.6
+   ]
+  ],
+  "row_count": 10
+ }
+]

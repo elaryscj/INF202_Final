@@ -1,0 +1,11 @@
+INF 202
+Student: Segizbay Agabek 250118006
+Project: Global Superstore
+
+Completed this week:
+- Finished the final presentation (docs/INF202_Final_Presentation.pptx, 13 slides): dataset, research questions, design, SQL and relational algebra, RQ1-RQ5 charts and findings, transactions and the app demo.
+- Wrote the findings for RQ1-RQ5 with numbers, for example: discounts above 20% make almost every line lose money, and the top 10% of customers give 39.7% of the profit.
+- Added speaker notes with the timing and the speaker for every slide (10 minutes in total, all three members speak).
+
+Next steps:
+- Rehearse the SQL part and the live query demo in DB Browser

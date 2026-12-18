@@ -1,0 +1,13 @@
+INF 202
+Student: Yelarys Serzhanuly 250118013
+Project: Global Superstore
+
+Completed this week:
+- Added sql/06_views_indexes.sql: shows the two views (v_order_lines, v_customer_summary) and the six indexes; EXPLAIN QUERY PLAN shows SEARCH USING INDEX with the index and a full SCAN without it.
+- Wrote tools/run_queries.py: runs all queries from sql/04_queries.sql on the final database and saves the results for the report (33 result tables).
+- Took screenshots of the web app: dashboard, order search, research questions, and the transaction demo (COMMIT, ROLLBACK after a simulated crash, DELETE with ON DELETE CASCADE). Row counts return to the original values after the demo.
+- Assembled the final report (docs/INF202_Final_Report.docx): dataset, research questions, ER model, schema and keys, transformation from raw_data, FDs and normalization, all SQL with relational algebra and results, views, indexes, transactions and ACID, findings, limitations and the bonus app.
+- Rebuilt the database from the CSV and re-checked it: 51,290 rows, 14 tables, 0 foreign key violations, lossless join check returns 0 lost rows.
+
+Next steps:
+- Rehearse the 10-minute defense and the live demo (app + DB Browser)
